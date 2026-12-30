@@ -8,8 +8,9 @@
  document.getElementById("add-row").addEventListener("click",function(){
    if(extra>=4)return;extra++;
    var div=document.createElement("div");div.className="rowline";
-   div.innerHTML='<div class="field"><label>Ingredient name</label><input type="text" class="iname" value="Ingredient '+(6+extra)+'"></div>'+
-     '<div class="field"><label>Weight (g)</label><input type="number" class="iweight" min="0" step="any" value="0"></div><div class="pct">—</div>';
+   var nid="n"+(5+extra),wid="w"+(5+extra);
+   div.innerHTML='<div class="field"><label for="'+nid+'">Ingredient name</label><input type="text" class="iname" id="'+nid+'" value="Ingredient '+(6+extra)+'"></div>'+
+     '<div class="field"><label for="'+wid+'">Weight (g)</label><input type="number" class="iweight" id="'+wid+'" min="0" step="any" value="0"></div><div class="pct">—</div>';
    document.getElementById("rows").appendChild(div);wire();calc();});
  function rows(){return Array.prototype.slice.call(document.querySelectorAll("#rows .rowline"));}
  function wire(){rows().forEach(function(r){r.querySelectorAll("input").forEach(function(i){i.removeEventListener("input",calc);i.addEventListener("input",calc);});});

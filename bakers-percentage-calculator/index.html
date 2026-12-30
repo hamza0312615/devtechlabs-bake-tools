@@ -32,13 +32,13 @@
 <main><div class="wrap"><p class="crumbs"><a href="/">Home</a> › Baker&#x27;s percentage calculator</p><h1>Baker's Percentage Calculator</h1>
 <p class="lede">Express every ingredient as a <strong>percentage of the flour weight</strong> — flour is always 100% — then scale the whole recipe to a new flour weight or a target dough weight. The professional way to resize any bread recipe.</p>
 <section class="calc" aria-label="Baker's percentage calculator">
-<div class="rows" id="rows"><div class="rowline"><div class="field"><label>Ingredient name</label><input type="text" class="iname" value="Flour" readonly></div>
-<div class="field"><label>Weight (g)</label><input type="number" class="iweight" id="w0" min="0" step="any" value="500"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label>Ingredient name</label><input type="text" class="iname" value="Water"></div>
-<div class="field"><label>Weight (g)</label><input type="number" class="iweight" id="w1" min="0" step="any" value="375"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label>Ingredient name</label><input type="text" class="iname" value="Salt"></div>
-<div class="field"><label>Weight (g)</label><input type="number" class="iweight" id="w2" min="0" step="any" value="10"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label>Ingredient name</label><input type="text" class="iname" value="Starter"></div>
-<div class="field"><label>Weight (g)</label><input type="number" class="iweight" id="w3" min="0" step="any" value="100"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label>Ingredient name</label><input type="text" class="iname" value="Sugar"></div>
-<div class="field"><label>Weight (g)</label><input type="number" class="iweight" id="w4" min="0" step="any" value="0"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label>Ingredient name</label><input type="text" class="iname" value="Butter / oil"></div>
-<div class="field"><label>Weight (g)</label><input type="number" class="iweight" id="w5" min="0" step="any" value="0"></div><div class="pct">—</div></div></div>
+<div class="rows" id="rows"><div class="rowline"><div class="field"><label for="n0">Ingredient name</label><input type="text" class="iname" id="n0" value="Flour" readonly></div>
+<div class="field"><label for="w0">Weight (g)</label><input type="number" class="iweight" id="w0" min="0" step="any" value="500"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label for="n1">Ingredient name</label><input type="text" class="iname" id="n1" value="Water"></div>
+<div class="field"><label for="w1">Weight (g)</label><input type="number" class="iweight" id="w1" min="0" step="any" value="375"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label for="n2">Ingredient name</label><input type="text" class="iname" id="n2" value="Salt"></div>
+<div class="field"><label for="w2">Weight (g)</label><input type="number" class="iweight" id="w2" min="0" step="any" value="10"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label for="n3">Ingredient name</label><input type="text" class="iname" id="n3" value="Starter"></div>
+<div class="field"><label for="w3">Weight (g)</label><input type="number" class="iweight" id="w3" min="0" step="any" value="100"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label for="n4">Ingredient name</label><input type="text" class="iname" id="n4" value="Sugar"></div>
+<div class="field"><label for="w4">Weight (g)</label><input type="number" class="iweight" id="w4" min="0" step="any" value="0"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label for="n5">Ingredient name</label><input type="text" class="iname" id="n5" value="Butter / oil"></div>
+<div class="field"><label for="w5">Weight (g)</label><input type="number" class="iweight" id="w5" min="0" step="any" value="0"></div><div class="pct">—</div></div></div>
 <div class="btnrow"><button class="btn secondary" id="add-row" type="button">Add ingredient</button></div>
 <fieldset style="margin-top:20px"><legend>Scale recipe</legend><div class="seg">
 <label><input type="radio" name="smode" value="flour" checked><span>Scale to flour weight</span></label>
@@ -46,7 +46,7 @@
 </div>
 <div class="fields" style="margin-top:16px"><div class="field"><label for="scale-value">Target weight (g)</label><input id="scale-value" type="number" min="0" step="any" value="1000"></div></div>
 </fieldset>
-<div class="results" aria-live="polite"><h3>Results</h3>
+<div class="results" aria-live="polite"><h2>Results</h2>
 <p class="big" id="big-result">Total dough: 985 g</p>
 <div class="result-grid">
 <div class="stat"><b id="r-flour-pct">—</b><span>Flour</span></div>
