@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dough Temperature Calculator — Water Temp for Bread</title>
+<meta name="description" content="Desired dough temperature calculator: target, room, flour, starter and friction in — the mixing-water temperature out, in Celsius or Fahrenheit.">
+<link rel="canonical" href="https://bake.devtechlabs.xyz/dough-temperature-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6b3410">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bake Calculators by DevTech Labs">
+<meta property="og:title" content="Dough Temperature Calculator — Water Temp for Bread">
+<meta property="og:description" content="Desired dough temperature calculator: target, room, flour, starter and friction in — the mixing-water temperature out, in Celsius or Fahrenheit.">
+<meta property="og:url" content="https://bake.devtechlabs.xyz/dough-temperature-calculator/">
+<meta property="og:image" content="https://bake.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bake.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Dough Temperature Calculator — Water Temp for Bread">
+<meta name="twitter:description" content="Desired dough temperature calculator: target, room, flour, starter and friction in — the mixing-water temperature out, in Celsius or Fahrenheit.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bake.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Dough temperature calculator", "item": "https://bake.devtechlabs.xyz/dough-temperature-calculator/"}]}]</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav"><a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Bake Calculators<small>by DevTech Labs</small></span></a><nav aria-label="Main"><a href="/sourdough-hydration-calculator/">Hydration</a><a href="/starter-feeding-calculator/">Starter feeding</a><a href="/bakers-percentage-calculator/">Baker's %</a><a href="/dough-temperature-calculator/" aria-current="page">Dough temp</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main><div class="wrap"><p class="crumbs"><a href="/">Home</a> › Dough temperature calculator</p><h1>Dough temperature calculator</h1>
+<p class="lede">Fermentation runs on temperature, and water is the one ingredient whose temperature you fully control. Tell the calculator your <strong>desired dough temperature</strong> and your kitchen's numbers, and it works out how warm or cold your mixing water should be — for sourdough with a starter, or straight yeast dough without one.</p>
+<section class="calc" aria-label="Dough temperature calculator">
+<fieldset><legend>Units</legend><div class="seg">
+<label><input type="radio" name="units" value="c" checked><span>Celsius °C</span></label>
+<label><input type="radio" name="units" value="f"><span>Fahrenheit °F</span></label>
+</div></fieldset>
+<fieldset><legend>Dough type</legend><div class="seg">
+<label><input type="radio" name="dtype" value="starter" checked><span>With starter / preferment</span></label>
+<label><input type="radio" name="dtype" value="straight"><span>No starter (straight dough)</span></label>
+</div></fieldset>
+<div class="fields">
+<div class="field"><label for="target">Desired dough temperature (<span data-unit>°C</span>)<span class="hint">Most bread: 24–26°C / 75–78°F after mixing</span></label><input id="target" type="number" inputmode="decimal" step="any" value="25"></div>
+<div class="field"><label for="room">Room temperature (<span data-unit>°C</span>)</label><input id="room" type="number" inputmode="decimal" step="any" value="22"></div>
+<div class="field"><label for="flour">Flour temperature (<span data-unit>°C</span>)<span class="hint">Probe the flour bag; usually near room temp</span></label><input id="flour" type="number" inputmode="decimal" step="any" value="21"></div>
+<div class="field" id="starter-wrap"><label for="starter">Starter / preferment temperature (<span data-unit>°C</span>)</label><input id="starter" type="number" inputmode="decimal" step="any" value="24"></div>
+<div class="field"><label for="mixing">How you mix</label><select id="mixing">
+<option value="hand" selected>By hand — friction about 3°C / 6°F</option>
+<option value="mixer">Stand mixer — friction about 12°C / 22°F</option>
+<option value="custom">Custom friction</option>
+</select></div>
+<div class="field" id="friction-wrap" hidden><label for="friction">Friction factor (<span data-unit>°C</span> of warming)<span class="hint">Heat your mixing adds; a temperature difference, not a reading</span></label><input id="friction" type="number" inputmode="decimal" step="any" value="3"></div>
+</div>
+<div class="results" aria-live="polite"><h2>Results</h2>
+<p class="big" id="big-result">Use water at 30°C</p>
+<div class="result-grid">
+<div class="stat"><b id="r-water">—</b><span>Mixing-water temperature</span></div>
+<div class="stat"><b id="r-formula">—</b><span>Formula used</span></div>
+<div class="stat"><b id="r-note">—</b><span>What to watch</span></div>
+</div></div>
+<div class="shop"><h3>Your bake plan</h3>
+<pre id="bake-plan">Your plan will appear here.</pre>
+<div class="btnrow"><button class="btn" id="copy-plan" type="button">Copy bake plan</button><button class="btn secondary" id="print-plan" type="button">Print bake plan</button></div>
+<p class="small">Your target temperature is saved in this browser (localStorage) with the rest of your bake plan. Nothing is uploaded.</p></div>
+</section>
+<h2>Quick answer</h2>
+<p>For sourdough in a 22°C kitchen — flour at 21°C, starter at 24°C, mixed by hand — water at about <strong>30°C</strong> lands the dough near 25°C after mixing: 4 × 25 − (22 + 21 + 24 + 3) = 30. In a warm summer kitchen the same sum can demand near-ice water; the calculator says so plainly instead of printing an impossible number without comment.</p>
+<h2>How to use this calculator</h2>
+<ol class="steps">
+<li>Pick a <strong>desired dough temperature</strong>: 24–26°C (75–78°F) suits most sourdough and yeast breads. Cooler dough ferments slower and often tastes better; warmer dough is faster but easier to over-proof.</li>
+<li>Measure <strong>room, flour and starter</strong> temperatures with a probe thermometer. Guessing flour temperature from the room is usually close; guessing in a heatwave is how doughs run away.</li>
+<li>Choose <strong>how you mix</strong>. A stand mixer warms dough far more than hands do — that warming is the friction factor, and ignoring it is the classic reason mixer doughs overshoot.</li>
+<li>Mix with water at the calculated temperature, then <strong>probe the dough</strong>. If it lands a degree off, adjust your friction factor next bake: your kitchen, bowl and mixer have their own number, and two bakes of notes beat any generic table.</li>
+</ol>
+<h2>The formula</h2>
+<div class="formula">With starter:    water temp = 4 × target − (room + flour + starter + friction)
+Without starter: water temp = 3 × target − (room + flour + friction)</div>
+<p>This is the traditional desired-dough-temperature method used by professional bakers: the finished dough temperature is treated as roughly the average of its parts, plus mixing heat. It is an estimating method, not physics — it does not weigh each ingredient's exact share, and cold eggs, butter or a chilled bowl will pull the real dough a little off target. That is why the probe check after mixing is part of the method, not an optional extra.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — sourdough, cool kitchen, by hand</h3>
+<p>Target 25°C, room 22°C, flour 21°C, starter 24°C, friction 3°C: 100 − 70 = <strong>30°C water</strong>. Comfortably warm tap water; the starter never meets water hot enough to harm it because the flour buffers it the moment they combine.</p>
+<h3>Example 2 — yeast dough in a stand mixer</h3>
+<p>Target 78°F, room 72°F, flour 70°F, no starter, mixer friction 24°F: 234 − 166 = <strong>68°F water</strong>. The mixer does the warming, so the water starts cool — the opposite of the hand-mixed case, and the reason one fixed water temperature cannot suit both methods.</p>
+<h3>Example 3 — sourdough in a summer kitchen</h3>
+<p>Target 24°C, room 28°C, flour 27°C, starter 28°C, mixer friction 12°C: 96 − 95 = <strong>1°C water</strong> — effectively ice water. Honest options: use part ice (weighed as part of your water), chill the flour, mix by hand to cut friction, or accept a warmer dough and shorten bulk fermentation. What does not work is using 20°C tap water and hoping.</p>
+<h2>Reference table</h2>
+<p>Water temperature for a 25°C sourdough target, flour and starter at room temperature, mixed by hand (friction 3°C):</p>
+<div class="tablewrap"><table><thead><tr><th class="num">Room / flour / starter</th><th class="num">Water needed</th><th>Reading</th></tr></thead><tbody>
+<tr><td class="num">18°C</td><td class="num">43°C</td><td>Very warm — mix flour and water first, add starter after, so it never meets the hottest water</td></tr>
+<tr><td class="num">20°C</td><td class="num">37°C</td><td>Warm tap water</td></tr>
+<tr><td class="num">22°C</td><td class="num">31°C</td><td>Warm tap water</td></tr>
+<tr><td class="num">24°C</td><td class="num">25°C</td><td>Room-temperature water</td></tr>
+<tr><td class="num">26°C</td><td class="num">19°C</td><td>Cool tap water</td></tr>
+<tr><td class="num">28°C</td><td class="num">13°C</td><td>Cold tap or part ice</td></tr>
+</tbody></table></div>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>One water temperature all year.</strong> The same 30°C water that is perfect in January makes a slack, fast dough in July. Room temperature moves; water must move against it.</li>
+<li><strong>Forgetting mixer friction.</strong> Ten minutes in a stand mixer can add more warmth than the gap between a cool and warm kitchen. Hand and mixer numbers are not interchangeable.</li>
+<li><strong>Hot water straight onto starter or yeast.</strong> If the sum asks for water above about 40°C (104°F), combine flour and water first and let it sit a few minutes before adding the starter — or lower the target. Very hot water damages the culture you are trying to feed.</li>
+<li><strong>Converting friction like a temperature reading.</strong> Friction is a difference: 12°C of warming is about 22°F of warming (multiply by 1.8, no adding 32). The unit toggle here handles that correctly.</li>
+<li><strong>Never checking the dough.</strong> The formula estimates; the probe tells the truth. Note the result, tune your friction factor, and your third bake will land closer than any chart.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>What dough temperature should I aim for?</summary><p>24–26°C (75–78°F) after mixing suits most sourdough and yeast breads. Enriched doughs with butter and eggs often aim a little cooler so the butter stays in the dough instead of melting out of it.</p></details>
+<details><summary>Why does the formula multiply by 4 with starter and 3 without?</summary><p>Each factor — room, flour, water, and starter when present — contributes roughly equally to the final average in this traditional method. Four factors must sum to four times the target, so water fills whatever the other three and friction leave.</p></details>
+<details><summary>My water temperature came out below freezing. Now what?</summary><p>Your kitchen and mixer are adding more heat than your target allows. Use ice as part of the water weight, chill the flour, mix by hand, or raise the target and shorten fermentation. The calculator flags this instead of hiding it.</p></details>
+<details><summary>Does dough temperature replace watching the dough?</summary><p>No — it makes timing predictable enough to plan around. Still judge bulk fermentation by rise, bubbles and feel; temperature control just means those signs arrive when you expect them.</p></details>
+<h2>Related calculators</h2><div class="grid"><a class="card" href="/sourdough-hydration-calculator/"><h3>Sourdough hydration calculator</h3><p>True hydration including the flour and water inside your starter — or work backwards from a target dough.</p><p class="go">Open calculator →</p></a><a class="card" href="/starter-feeding-calculator/"><h3>Starter feeding calculator</h3><p>1:1:1, 1:2:2, 1:5:5 or custom ratios, with reserve and discard worked out.</p><p class="go">Open calculator →</p></a><a class="card" href="/bakers-percentage-calculator/"><h3>Baker's percentage calculator</h3><p>Turn any recipe into percentages of flour weight, then scale it up or down.</p><p class="go">Open calculator →</p></a></div>
+<h2>Reference</h2><p>The desired-dough-temperature method is standard professional practice; the equations and examples above are shown in full so you can check every number. For a trusted walkthrough of sourdough fundamentals, see <a href="https://www.kingarthurbaking.com/recipes/sourdough-starter-recipe" target="_blank" rel="noopener">King Arthur Baking — Sourdough Starter</a>. We link to it as a reference only; the wording and worked examples on this page are our own.</p><p class="updated">Last updated 31 December 2026 · Built by <a href="/about/">DevTech Labs</a> (Muhammad Hamza)</p></div></main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Bake Calculators</h3><p>Free sourdough and baking calculators — true hydration, starter feeding, baker's percentages and dough temperature that share one saved bake plan in your browser.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/sourdough-hydration-calculator/">Sourdough hydration calculator</a></li><li><a href="/starter-feeding-calculator/">Starter feeding calculator</a></li><li><a href="/bakers-percentage-calculator/">Baker's percentage calculator</a></li><li><a href="/dough-temperature-calculator/">Dough temperature calculator</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: timings depend on your kitchen temperature and starter strength. Judge readiness by look, smell and doubling, and discard any starter with mould or pink/orange streaks. Last updated 31 December 2026.</p>
+</div></footer>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/doughtemp.js" defer></script>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>

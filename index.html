@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sourdough &amp; Baking Calculators — Hydration, Starter, %</title>
-<meta name="description" content="Free sourdough calculators: true hydration, starter feeding ratios and baker&#x27;s percentages, sharing one saved bake plan in grams and ounces.">
+<title>Baking Calculators — Hydration, Starter &amp; Dough Temp</title>
+<meta name="description" content="Free sourdough calculators: true hydration, starter feeding, baker's percentages and dough temperature, sharing one saved bake plan.">
 <link rel="canonical" href="https://bake.devtechlabs.xyz/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -14,24 +14,24 @@
 <meta name="theme-color" content="#6b3410">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bake Calculators by DevTech Labs">
-<meta property="og:title" content="Sourdough &amp; Baking Calculators — Hydration, Starter, %">
-<meta property="og:description" content="Free sourdough calculators: true hydration, starter feeding ratios and baker&#x27;s percentages, sharing one saved bake plan in grams and ounces.">
+<meta property="og:title" content="Baking Calculators — Hydration, Starter &amp; Dough Temp">
+<meta property="og:description" content="Free sourdough calculators: true hydration, starter feeding, baker's percentages and dough temperature, sharing one saved bake plan.">
 <meta property="og:url" content="https://bake.devtechlabs.xyz/">
 <meta property="og:image" content="https://bake.devtechlabs.xyz/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://bake.devtechlabs.xyz/og.png">
-<meta name="twitter:title" content="Sourdough &amp; Baking Calculators — Hydration, Starter, %">
-<meta name="twitter:description" content="Free sourdough calculators: true hydration, starter feeding ratios and baker&#x27;s percentages, sharing one saved bake plan in grams and ounces.">
+<meta name="twitter:title" content="Baking Calculators — Hydration, Starter &amp; Dough Temp">
+<meta name="twitter:description" content="Free sourdough calculators: true hydration, starter feeding, baker's percentages and dough temperature, sharing one saved bake plan.">
 <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
-<header class="site"><div class="wrap nav"><a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Bake Calculators<small>by DevTech Labs</small></span></a><nav aria-label="Main"><a href="/sourdough-hydration-calculator/">Hydration</a><a href="/starter-feeding-calculator/">Starter feeding</a><a href="/bakers-percentage-calculator/">Baker's %</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<header class="site"><div class="wrap nav"><a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Bake Calculators<small>by DevTech Labs</small></span></a><nav aria-label="Main"><a href="/sourdough-hydration-calculator/">Hydration</a><a href="/starter-feeding-calculator/">Starter feeding</a><a href="/bakers-percentage-calculator/">Baker's %</a><a href="/dough-temperature-calculator/">Dough temp</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
 <section class="hero"><div class="wrap">
 <p class="eyebrow">Free · No signup · Grams and ounces</p>
 <h1>Sourdough maths, without the guesswork</h1>
-<p class="lede">Three connected calculators for home bakers: true hydration that counts the flour and water hiding inside your starter, starter feeding ratios with reserve and discard, and baker's percentages you can scale. Your numbers are saved in your browser, so each tool picks up where the last one left off.</p>
+<p class="lede">Four connected calculators for home bakers: true hydration that counts the flour and water hiding inside your starter, starter feeding ratios with reserve and discard, baker's percentages you can scale, and the water temperature that lands your dough on target. Your numbers are saved in your browser, so each tool picks up where the last one left off.</p>
 </div></section>
 <main><div class="wrap">
 <h2>Baking calculators</h2>
@@ -42,12 +42,14 @@
 <h3>Starter feeding calculator</h3><p>1:1:1, 1:2:2, 1:5:5 or your own ratio. Feed from a kept amount or a target total, with reserve for next time and discard worked out.</p><p class="go">Feed my starter →</p></a>
 <a class="card" href="/bakers-percentage-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="29" rx="17" ry="11" fill="#c98a2d"/><path d="M14 25l6 5M22 23l6 5M30 23l6 5" stroke="#fdf3df" stroke-width="3" stroke-linecap="round"/></svg></div>
 <h3>Baker's percentage calculator</h3><p>Turn any recipe into percentages of flour weight, then scale it to a bigger flour weight or a target dough weight in one step.</p><p class="go">Scale a recipe →</p></a>
+<a class="card" href="/dough-temperature-calculator/"><div class="icon"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v22" stroke="#8a4b1d" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="36" r="8" fill="#c0392b"/><path d="M24 14v22" stroke="#c0392b" stroke-width="3" stroke-linecap="round"/></svg></div>
+<h3>Dough temperature calculator</h3><p>Desired dough temperature plus room, flour, starter and mixing friction in — the exact mixing-water temperature out, with honest ice-water and too-hot warnings.</p><p class="go">Find my water temperature →</p></a>
 </div>
 <div class="shop"><h3>Your bake plan</h3><pre id="saved-plan">Loading your saved plan…</pre>
 <div class="btnrow"><button class="btn secondary" id="clear-plan" type="button">Clear saved plan</button></div>
-<p class="small">The three calculators share flour, water, starter and hydration through your browser's localStorage. Nothing leaves your device, and clearing the plan deletes it.</p></div>
-<h2>One connected bake planner, not three lonely forms</h2>
-<p>Most baking calculators forget you the moment you close the tab. These three are built as one small planner for a weekly bake rhythm:</p>
+<p class="small">The calculators share flour, water, starter and hydration through your browser's localStorage. Nothing leaves your device, and clearing the plan deletes it.</p></div>
+<h2>One connected bake planner, not four lonely forms</h2>
+<p>Most baking calculators forget you the moment you close the tab. These four are built as one small planner for a weekly bake rhythm:</p>
 <ul class="tight">
 <li><strong>Feed first.</strong> The <a href="/starter-feeding-calculator/">starter feeding calculator</a> works out how much ripe starter you will have after reserving some for next time, and saves that amount.</li>
 <li><strong>Then mix.</strong> The <a href="/sourdough-hydration-calculator/">hydration calculator</a> opens with your saved starter and hydration, and splits the starter into its flour and water so the hydration figure is the true one.</li>
@@ -67,15 +69,15 @@ Baker's % = ingredient weight ÷ flour weight × 100 &nbsp;·&nbsp; Feeding 1:2:
 <details><summary>Does the starter count toward hydration?</summary><p>Yes. A 100 g starter at 100% hydration is 50 g flour and 50 g water, and both belong in the totals. Ignoring them can understate hydration by several percentage points — the difference between a dough you can shape and one that spreads.</p></details>
 <details><summary>How much starter should I keep?</summary><p>Only as much as your next bake needs, plus a small reserve. Keeping 30–50 g and feeding it up to the amount a recipe needs wastes far less flour than maintaining a big jar. The feeding calculator's reserve field is built for exactly this.</p></details>
 <details><summary>Are these calculators free?</summary><p>Yes, completely. No account, no email, nothing uploaded — the maths and your saved plan stay in your browser.</p></details>
-<p class="updated">Last updated 30 December 2026 · Built by <a href="/about/">DevTech Labs</a> (Muhammad Hamza)</p>
+<p class="updated">Last updated 31 December 2026 · Built by <a href="/about/">DevTech Labs</a> (Muhammad Hamza)</p>
 </div></main>
 <footer class="site"><div class="wrap">
 <div class="footgrid">
-<div><h3>Bake Calculators</h3><p>Free sourdough and baking calculators — true hydration, starter feeding and baker's percentages that share one saved bake plan in your browser.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p></div>
-<div><h3>Calculators</h3><ul><li><a href="/sourdough-hydration-calculator/">Sourdough hydration calculator</a></li><li><a href="/starter-feeding-calculator/">Starter feeding calculator</a></li><li><a href="/bakers-percentage-calculator/">Baker's percentage calculator</a></li></ul></div>
+<div><h3>Bake Calculators</h3><p>Free sourdough and baking calculators — true hydration, starter feeding, baker's percentages and dough temperature that share one saved bake plan in your browser.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/sourdough-hydration-calculator/">Sourdough hydration calculator</a></li><li><a href="/starter-feeding-calculator/">Starter feeding calculator</a></li><li><a href="/bakers-percentage-calculator/">Baker's percentage calculator</a></li><li><a href="/dough-temperature-calculator/">Dough temperature calculator</a></li></ul></div>
 <div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
 </div>
-<p class="small">Estimates only: timings depend on your kitchen temperature and starter strength. Judge readiness by look, smell and doubling, and discard any starter with mould or pink/orange streaks. Last updated 30 December 2026.</p>
+<p class="small">Estimates only: timings depend on your kitchen temperature and starter strength. Judge readiness by look, smell and doubling, and discard any starter with mould or pink/orange streaks. Last updated 31 December 2026.</p>
 </div></footer>
 <script src="/assets/shared.js" defer></script>
 <script src="/assets/home.js" defer></script>
