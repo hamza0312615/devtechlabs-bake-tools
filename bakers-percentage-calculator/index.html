@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baker&#x27;s Percentage Calculator — Scale Any Recipe</title>
+<meta name="description" content="Baker&#x27;s percentage calculator: ingredient percentages of flour weight, scaled to a target flour or dough weight, in grams and ounces.">
+<link rel="canonical" href="https://bake.devtechlabs.xyz/bakers-percentage-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6b3410">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bake Calculators by DevTech Labs">
+<meta property="og:title" content="Baker&#x27;s Percentage Calculator — Scale Any Recipe">
+<meta property="og:description" content="Baker&#x27;s percentage calculator: ingredient percentages of flour weight, scaled to a target flour or dough weight, in grams and ounces.">
+<meta property="og:url" content="https://bake.devtechlabs.xyz/bakers-percentage-calculator/">
+<meta property="og:image" content="https://bake.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bake.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Baker&#x27;s Percentage Calculator — Scale Any Recipe">
+<meta name="twitter:description" content="Baker&#x27;s percentage calculator: ingredient percentages of flour weight, scaled to a target flour or dough weight, in grams and ounces.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bake.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Baker's percentage calculator", "item": "https://bake.devtechlabs.xyz/bakers-percentage-calculator/"}]}]</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav"><a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Bake Calculators<small>by DevTech Labs</small></span></a><nav aria-label="Main"><a href="/sourdough-hydration-calculator/">Hydration</a><a href="/starter-feeding-calculator/">Starter feeding</a><a href="/bakers-percentage-calculator/" aria-current="page">Baker's %</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main><div class="wrap"><p class="crumbs"><a href="/">Home</a> › Baker&#x27;s percentage calculator</p><h1>Baker's Percentage Calculator</h1>
+<p class="lede">Express every ingredient as a <strong>percentage of the flour weight</strong> — flour is always 100% — then scale the whole recipe to a new flour weight or a target dough weight. The professional way to resize any bread recipe.</p>
+<section class="calc" aria-label="Baker's percentage calculator">
+<div class="rows" id="rows"><div class="rowline"><div class="field"><label>Ingredient name</label><input type="text" class="iname" value="Flour" readonly></div>
+<div class="field"><label>Weight (g)</label><input type="number" class="iweight" id="w0" min="0" step="any" value="500"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label>Ingredient name</label><input type="text" class="iname" value="Water"></div>
+<div class="field"><label>Weight (g)</label><input type="number" class="iweight" id="w1" min="0" step="any" value="375"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label>Ingredient name</label><input type="text" class="iname" value="Salt"></div>
+<div class="field"><label>Weight (g)</label><input type="number" class="iweight" id="w2" min="0" step="any" value="10"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label>Ingredient name</label><input type="text" class="iname" value="Starter"></div>
+<div class="field"><label>Weight (g)</label><input type="number" class="iweight" id="w3" min="0" step="any" value="100"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label>Ingredient name</label><input type="text" class="iname" value="Sugar"></div>
+<div class="field"><label>Weight (g)</label><input type="number" class="iweight" id="w4" min="0" step="any" value="0"></div><div class="pct">—</div></div><div class="rowline"><div class="field"><label>Ingredient name</label><input type="text" class="iname" value="Butter / oil"></div>
+<div class="field"><label>Weight (g)</label><input type="number" class="iweight" id="w5" min="0" step="any" value="0"></div><div class="pct">—</div></div></div>
+<div class="btnrow"><button class="btn secondary" id="add-row" type="button">Add ingredient</button></div>
+<fieldset style="margin-top:20px"><legend>Scale recipe</legend><div class="seg">
+<label><input type="radio" name="smode" value="flour" checked><span>Scale to flour weight</span></label>
+<label><input type="radio" name="smode" value="dough"><span>Scale to dough weight</span></label>
+</div>
+<div class="fields" style="margin-top:16px"><div class="field"><label for="scale-value">Target weight (g)</label><input id="scale-value" type="number" min="0" step="any" value="1000"></div></div>
+</fieldset>
+<div class="results" aria-live="polite"><h3>Results</h3>
+<p class="big" id="big-result">Total dough: 985 g</p>
+<div class="result-grid">
+<div class="stat"><b id="r-flour-pct">—</b><span>Flour</span></div>
+<div class="stat"><b id="r-hyd">—</b><span>Added-water hydration</span></div>
+<div class="stat"><b id="r-scaled-flour">—</b><span>Scaled flour</span></div>
+<div class="stat"><b id="r-scaled-total">—</b><span>Scaled total dough</span></div>
+</div></div>
+<div class="shop"><h3>Your bake plan</h3>
+<pre id="bake-plan">Your plan will appear here.</pre>
+<div class="btnrow"><button class="btn" id="copy-plan" type="button">Copy bake plan</button><button class="btn secondary" id="print-plan" type="button">Print bake plan</button></div>
+<p class="small">Saved values stay in this browser (localStorage) so the three calculators share your flour, water, starter and hydration. Nothing is uploaded.</p></div>
+</section>
+<h2>Quick answer</h2>
+<p>Baker's percentage = <strong>ingredient weight ÷ flour weight × 100</strong>. A dough of 500 g flour, 375 g water and 10 g salt is flour 100%, water <strong>75%</strong>, salt <strong>2%</strong>. Because everything hangs off the flour, scaling is one multiplication: for 1,000 g flour, double every weight.</p>
+<h2>How to use this calculator</h2>
+<ol class="steps">
+<li>Enter your flour weight in the first row, then each other ingredient. Percentages appear beside every row as you type, and you can rename rows or add up to four more ingredients.</li>
+<li>Choose <strong>scale to flour weight</strong> (you know how much flour you want to use) or <strong>scale to dough weight</strong> (you know the finished dough size, e.g. for a tin), enter the target, and read the scaled weights in the bake plan.</li>
+<li>Your flour, water and starter are saved in this browser and shared with the <a href="/sourdough-hydration-calculator/">hydration calculator</a> and <a href="/starter-feeding-calculator/">feeding calculator</a>.</li>
+</ol>
+<div class="note"><strong>One honest caution:</strong> this page treats starter as a single ingredient, the way most recipes list it. For the dough's <em>true</em> hydration — splitting the starter into its flour and water — use the <a href="/sourdough-hydration-calculator/">hydration calculator</a>. The two views complement each other.</div>
+<h2>The formula</h2>
+<div class="formula">Baker's % = ingredient weight ÷ flour weight × 100 &nbsp;·&nbsp; Flour is always 100%<br>
+Scale factor = target flour ÷ current flour &nbsp;or&nbsp; target dough ÷ current total dough<br>
+Scaled weight = original weight × scale factor</div>
+<p>Note that percentages do not add up to 100 — a typical loaf totals 160–180%. That is correct, and it is exactly what makes the system useful: the flour stays the fixed reference point.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — reading a recipe as percentages</h3>
+<p>Flour 500 g, water 375 g, salt 10 g, starter 100 g. Percentages: flour <strong>100%</strong>, water <strong>75%</strong>, salt <strong>2%</strong>, starter <strong>20%</strong>. Total dough 985 g. At a glance you can compare this with any other recipe, whatever size it was written for.</p>
+<h3>Example 2 — scaling to flour weight</h3>
+<p>Same recipe, but you want to use 1,000 g of flour. Scale factor = 1,000 ÷ 500 = 2, so everything doubles: <strong>1,000 g flour, 750 g water, 20 g salt, 200 g starter</strong>, for 1,970 g of dough — two loaves, or one very ambitious one.</p>
+<h3>Example 3 — an enriched dough, scaled to dough weight</h3>
+<p>A soft loaf: flour 500 g (100%), milk 300 g (60%), sugar 50 g (10%), butter 50 g (10%), salt 10 g (2%), instant yeast 7 g (1.4%). Total 917 g. To fill a tin that takes 1,200 g of dough, the factor is 1,200 ÷ 917 ≈ 1.31, giving about 654 g flour, 393 g milk, 65 g sugar, 65 g butter, 13 g salt and 9 g yeast.</p>
+<h2>Common baker's percentages</h2>
+<div class="tablewrap"><table>
+<tr><th>Ingredient</th><th class="num">Typical % of flour</th><th>Notes</th></tr>
+<tr><td>Water (lean bread)</td><td class="num">60–80%</td><td>Higher = more open crumb, harder handling</td></tr>
+<tr><td>Salt</td><td class="num">1.8–2.2%</td><td>About 2% is the near-universal default</td></tr>
+<tr><td>Sourdough starter</td><td class="num">10–30%</td><td>More starter = faster, often tangier ferment</td></tr>
+<tr><td>Instant yeast</td><td class="num">0.5–1.5%</td><td>Less for long, slow rises; more for same-day</td></tr>
+<tr><td>Sugar (enriched doughs)</td><td class="num">5–15%</td><td>Feeds yeast, softens and browns the crust</td></tr>
+<tr><td>Butter / oil</td><td class="num">5–20%</td><td>Higher percentages need stronger flour</td></tr>
+<tr><td>Seeds and grains</td><td class="num">10–30%</td><td>Soak first; they steal water from the dough</td></tr>
+</table></div>
+<p>Ranges are starting points from common practice, not guarantees — your flour, temperature and taste get the final say. Timings in any recipe remain estimates; judge the dough by its rise and feel.</p>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Percentages of total dough.</strong> That is a different system. In baker's percentage, flour alone is 100% and everything else is relative to it.</li>
+<li><strong>Scaling salt and yeast blindly for huge batches.</strong> The maths is linear, but fermentation is not: a very large dough holds heat and rises faster. Watch the dough, not the clock.</li>
+<li><strong>Forgetting the starter's flour and water.</strong> Fine for recipe comparison, wrong for true hydration — see the caution above.</li>
+<li><strong>Rounding small ingredients to zero.</strong> 1.4% yeast in a small loaf is a few grams; a cheap 0.1 g scale earns its keep here.</li>
+<li><strong>Changing size and hydration at once.</strong> Scale first, bake once, then adjust. Two changes at once teach you nothing.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>Why is flour always 100%?</summary><p>Because flour is the structure of the dough and the one ingredient every recipe has. Fixing it at 100% makes recipes of any size directly comparable: a 75% hydration dough behaves similarly whether it starts from 300 g or 3 kg of flour.</p></details>
+<details><summary>How do I scale a recipe down for a small tin?</summary><p>Use scale-to-dough-weight mode with your tin's dough capacity. A common rule of thumb is that dough should fill about half to two-thirds of the tin before the final proof — but treat that as an estimate and note what works for your tin.</p></details>
+<details><summary>Can I use this for cakes and cookies?</summary><p>The arithmetic works for anything weighed against flour, and pastry chefs do use ratios this way. Just remember the percentages will look very different — sugar can exceed 100% in a cake.</p></details>
+<details><summary>What if my recipe uses two flours?</summary><p>Add them together for the flour row, or list the second flour as its own ingredient to see its percentage. Either way, total flour is the 100% reference.</p></details>
+<h2>Related calculators</h2><div class="grid"><a class="card" href="/sourdough-hydration-calculator/"><h3>Sourdough hydration calculator</h3><p>True hydration including the flour and water inside your starter — or work backwards from a target dough.</p><p class="go">Open calculator →</p></a><a class="card" href="/starter-feeding-calculator/"><h3>Starter feeding calculator</h3><p>1:1:1, 1:2:2, 1:5:5 or custom ratios, target totals, reserve and discard.</p><p class="go">Open calculator →</p></a></div>
+<h2>Reference</h2><p>The percentage and scaling equations are shown in full above; every example can be checked with a pocket calculator. For a trusted, regularly updated walkthrough of building and maintaining a starter, see <a href="https://www.kingarthurbaking.com/recipes/sourdough-starter-recipe" target="_blank" rel="noopener">King Arthur Baking — Sourdough Starter</a>. We link to it as a reference only; the wording and worked examples on this page are our own.</p><p class="updated">Last updated 30 December 2026 · Built by <a href="/about/">DevTech Labs</a> (Muhammad Hamza)</p></div></main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Bake Calculators</h3><p>Free sourdough and baking calculators — true hydration, starter feeding and baker's percentages that share one saved bake plan in your browser.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/sourdough-hydration-calculator/">Sourdough hydration calculator</a></li><li><a href="/starter-feeding-calculator/">Starter feeding calculator</a></li><li><a href="/bakers-percentage-calculator/">Baker's percentage calculator</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: timings depend on your kitchen temperature and starter strength. Judge readiness by look, smell and doubling, and discard any starter with mould or pink/orange streaks. Last updated 30 December 2026.</p>
+</div></footer>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/bakers.js" defer></script>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>

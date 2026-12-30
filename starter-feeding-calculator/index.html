@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starter Feeding Calculator — 1:1:1, 1:2:2, 1:5:5</title>
+<meta name="description" content="Starter feeding calculator: 1:1:1, 1:2:2, 1:5:5 and custom ratios, target totals, reserve and discard, in grams and ounces.">
+<link rel="canonical" href="https://bake.devtechlabs.xyz/starter-feeding-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6b3410">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bake Calculators by DevTech Labs">
+<meta property="og:title" content="Starter Feeding Calculator — 1:1:1, 1:2:2, 1:5:5">
+<meta property="og:description" content="Starter feeding calculator: 1:1:1, 1:2:2, 1:5:5 and custom ratios, target totals, reserve and discard, in grams and ounces.">
+<meta property="og:url" content="https://bake.devtechlabs.xyz/starter-feeding-calculator/">
+<meta property="og:image" content="https://bake.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bake.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Starter Feeding Calculator — 1:1:1, 1:2:2, 1:5:5">
+<meta name="twitter:description" content="Starter feeding calculator: 1:1:1, 1:2:2, 1:5:5 and custom ratios, target totals, reserve and discard, in grams and ounces.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bake.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Starter feeding calculator", "item": "https://bake.devtechlabs.xyz/starter-feeding-calculator/"}]}]</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav"><a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Bake Calculators<small>by DevTech Labs</small></span></a><nav aria-label="Main"><a href="/sourdough-hydration-calculator/">Hydration</a><a href="/starter-feeding-calculator/" aria-current="page">Starter feeding</a><a href="/bakers-percentage-calculator/">Baker's %</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main><div class="wrap"><p class="crumbs"><a href="/">Home</a> › Starter feeding calculator</p><h1>Starter Feeding Calculator</h1>
+<p class="lede">Feed any ratio — <strong>1:1:1, 1:2:2, 1:5:5 or your own</strong> — from the starter you keep or from a target total. Get the flour and water to add, the discard, and how much is usable after reserving some for next time.</p>
+<section class="calc" aria-label="Starter feeding calculator">
+<fieldset><legend>Mode</legend><div class="seg">
+<label><input type="radio" name="fmode" value="kept" checked><span>From kept starter</span></label>
+<label><input type="radio" name="fmode" value="target"><span>From target total</span></label>
+</div></fieldset>
+<div class="fields">
+<div class="field" id="kept-wrap"><label for="kept">Kept starter (g)<span class="hint">What stays in the jar to feed</span></label><input id="kept" type="number" min="0" step="any" value="50"></div>
+<div class="field" id="target-wrap" hidden><label for="target-total">Target total after feeding (g)</label><input id="target-total" type="number" min="0" step="any" value="300"></div>
+<div class="field"><label for="ratio">Feeding ratio</label><select id="ratio">
+<option value="1:1:1">1:1:1 — quick, same-day</option>
+<option value="1:2:2" selected>1:2:2 — overnight, balanced</option>
+<option value="1:5:5">1:5:5 — slow, small seed</option>
+<option value="custom">Custom</option></select></div>
+<div class="field"><label for="on-hand">Starter on hand now (g)<span class="hint">For the discard amount</span></label><input id="on-hand" type="number" min="0" step="any" value="180"></div>
+<div class="field"><label for="reserve">Reserve for next bake (g)<span class="hint">Kept back after this feed</span></label><input id="reserve" type="number" min="0" step="any" value="50"></div>
+<div class="field"><label for="kept-hyd">Starter hydration (%)<span class="hint">Of the starter you are feeding</span></label><input id="kept-hyd" type="number" min="0" step="any" value="100"></div>
+</div>
+<div id="custom-fields" hidden><div class="fields" style="margin-top:16px">
+<div class="field"><label for="custom-flour">Flour parts</label><input id="custom-flour" type="number" min="0" step="any" value="3"></div>
+<div class="field"><label for="custom-water">Water parts</label><input id="custom-water" type="number" min="0" step="any" value="3"></div>
+</div></div>
+<div class="results" aria-live="polite"><h3>Results</h3>
+<p class="big" id="big-result">Add 100 g flour + 100 g water</p>
+<div class="result-grid">
+<div class="stat"><b id="r-kept">—</b><span>Starter kept</span></div>
+<div class="stat"><b id="r-total">—</b><span>Total after feeding</span></div>
+<div class="stat"><b id="r-usable">—</b><span>Usable for dough</span></div>
+<div class="stat"><b id="r-discard">—</b><span>Discard</span></div>
+<div class="stat"><b id="r-final-hyd">—</b><span>Final starter hydration</span></div>
+<div class="stat"><b id="r-timing">—</b><span>Estimated time to peak</span></div>
+</div></div>
+<div class="shop"><h3>Your bake plan</h3>
+<pre id="bake-plan">Your plan will appear here.</pre>
+<div class="btnrow"><button class="btn" id="copy-plan" type="button">Copy bake plan</button><button class="btn secondary" id="print-plan" type="button">Print bake plan</button></div>
+<p class="small">Saved values stay in this browser (localStorage) so the three calculators share your flour, water, starter and hydration. Nothing is uploaded.</p></div>
+</section>
+<h2>Quick answer</h2>
+<p>A feeding ratio is <strong>starter : flour : water by weight</strong>. Keeping 50 g of starter and feeding 1:2:2 means adding <strong>100 g flour and 100 g water</strong>, for 250 g total. Reserve 50 g for next time and 200 g is usable in dough. Bigger ratios peak later, which is how you fit a starter around your schedule instead of the other way round.</p>
+<h2>How to use this calculator</h2>
+<ol class="steps">
+<li><strong>From kept starter:</strong> enter how much starter you are keeping in the jar and pick a ratio. You get the flour and water to add.</li>
+<li><strong>From target total:</strong> enter how much ripe starter you need in total (recipe amount plus reserve). The calculator works backwards to how much to keep and feed.</li>
+<li>Enter what you have on hand now to see the <strong>discard</strong>, and a <strong>reserve</strong> so you never bake your whole starter into a loaf. The usable amount and final hydration are saved for the <a href="/sourdough-hydration-calculator/">hydration calculator</a>.</li>
+</ol>
+<h2>The formula</h2>
+<div class="formula">Flour to add = kept starter × flour parts<br>
+Water to add = kept starter × water parts<br>
+Total = kept × (1 + flour parts + water parts) &nbsp;·&nbsp; Kept = target total ÷ (1 + flour parts + water parts)</div>
+<p>Ratios are by weight, never by spoonfuls or cups: a tablespoon of starter and a tablespoon of flour weigh very different amounts.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — the overnight feed</h3>
+<p>Keep 50 g, feed 1:2:2: add <strong>100 g flour and 100 g water</strong>, total <strong>250 g</strong>. Reserve 50 g for next time and 200 g goes into dough. In a 21–24°C kitchen this typically peaks in an estimated 6–8 hours — feed it after dinner, mix in the morning.</p>
+<h3>Example 2 — building exactly what a recipe needs</h3>
+<p>A recipe wants 200 g of ripe starter and you want 50 g reserve, so the target total is 250 g. At 1:2:2, kept starter = 250 ÷ 5 = 50 g, and you add 100 g flour and 100 g water. If instead you set a 300 g target at 1:2:2, you keep 60 g and add 120 g flour and 120 g water.</p>
+<h3>Example 3 — the small-seed, slow feed</h3>
+<p>Keep just 20 g and feed 1:5:5: add 100 g flour and 100 g water for 220 g total. The tiny seed has far more food to work through, so the estimated peak stretches to roughly 8–12 hours — useful before a long day away, and it keeps discard (and flour waste) small.</p>
+<h2>Feeding ratios compared</h2>
+<div class="tablewrap"><table>
+<tr><th>Ratio</th><th>Best for</th><th class="num">Estimated peak at 21–24°C</th><th>Flavour tendency</th></tr>
+<tr><td>1:1:1</td><td>Same-day bakes, reviving a sluggish starter</td><td class="num">4–6 hours</td><td>Milder, hungrier sooner</td></tr>
+<tr><td>1:2:2</td><td>The everyday default; overnight feeds</td><td class="num">6–8 hours</td><td>Balanced tang</td></tr>
+<tr><td>1:5:5</td><td>Long gaps, warm kitchens, small reserves</td><td class="num">8–12 hours</td><td>Often milder and sweeter at peak</td></tr>
+<tr><td>Custom (e.g. 1:2:1.6)</td><td>Stiff starters for panettone-style doughs</td><td class="num">Varies</td><td>Depends on hydration</td></tr>
+</table></div>
+<p>Every timing here is an <strong>estimate</strong>. A warm kitchen, wholemeal flour or a very vigorous starter can halve these times; a cold fridge-fed starter can double them. Judge readiness by the starter itself: roughly doubled, domed and bubbly, smelling pleasantly tangy and fruity rather than sharply like nail-polish remover, and just beginning to level off.</p>
+<div class="note"><strong>Food-safety honesty:</strong> a hungry starter with a layer of grey liquid (hooch) is usually fine — stir it in or pour it off and feed. But <strong>mould, or pink or orange streaks</strong>, mean the whole jar goes in the bin. Do not bake with it and do not try to feed through it; start a fresh starter in a clean jar.</div>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Feeding by volume.</strong> “Equal cups” of flour and water is nowhere near 100% hydration. Weigh everything.</li>
+<li><strong>Keeping too much.</strong> Maintaining 300 g of starter to bake one loaf wastes flour every single feed. Keep 30–50 g and build up only for bake day.</li>
+<li><strong>Using it by the clock.</strong> A starter that peaked two hours ago and has collapsed will give a slack, sour dough. Doubling and smell beat the timer.</li>
+<li><strong>Forgetting the reserve.</strong> Baking the entire jar into a loaf is a rite of passage, but only a funny one once. The reserve field exists so it happens zero times.</li>
+<li><strong>Feeding a cold starter and expecting speed.</strong> Straight from the fridge, most starters need one or two room-temperature feeds to be bake-ready.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>What ratio should I feed my starter?</summary><p>1:2:2 once or twice a day at room temperature suits most bakers. Use 1:1:1 when you need it ripe quickly, and 1:5:5 when you need it to wait — overnight in a warm kitchen, or through a workday.</p></details>
+<details><summary>How much starter do I need for one loaf?</summary><p>Many recipes use 100–200 g for a loaf built on about 500 g flour (roughly 20% of total flour). Build that amount plus a 30–50 g reserve using target-total mode.</p></details>
+<details><summary>Can I use the discard?</summary><p>Yes — unfed discard works in pancakes, crackers, flatbreads and cakes where other leavening does the lifting. Keep it refrigerated and use it within about a week; if it smells truly foul or shows mould or pink/orange streaks, throw it away.</p></details>
+<details><summary>My starter smells like acetone. Is it dead?</summary><p>Probably just hungry. Discard most of it, feed 1:2:2 or 1:5:5, and repeat once more if needed. A healthy starter smells tangy and fruity at peak, not sharp and chemical.</p></details>
+<h2>Related calculators</h2><div class="grid"><a class="card" href="/sourdough-hydration-calculator/"><h3>Sourdough hydration calculator</h3><p>True hydration including the flour and water inside your starter — or work backwards from a target dough.</p><p class="go">Open calculator →</p></a><a class="card" href="/bakers-percentage-calculator/"><h3>Baker's percentage calculator</h3><p>Turn any recipe into percentages of flour weight, then scale it up or down.</p><p class="go">Open calculator →</p></a></div>
+<h2>Reference</h2><p>Ratio arithmetic is simple multiplication, shown in full above so you can verify every number. For a trusted, regularly updated walkthrough of building and maintaining a starter, see <a href="https://www.kingarthurbaking.com/recipes/sourdough-starter-recipe" target="_blank" rel="noopener">King Arthur Baking — Sourdough Starter</a>. We link to it as a reference only; the wording and worked examples on this page are our own.</p><p class="updated">Last updated 30 December 2026 · Built by <a href="/about/">DevTech Labs</a> (Muhammad Hamza)</p></div></main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Bake Calculators</h3><p>Free sourdough and baking calculators — true hydration, starter feeding and baker's percentages that share one saved bake plan in your browser.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/sourdough-hydration-calculator/">Sourdough hydration calculator</a></li><li><a href="/starter-feeding-calculator/">Starter feeding calculator</a></li><li><a href="/bakers-percentage-calculator/">Baker's percentage calculator</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: timings depend on your kitchen temperature and starter strength. Judge readiness by look, smell and doubling, and discard any starter with mould or pink/orange streaks. Last updated 30 December 2026.</p>
+</div></footer>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/feeding.js" defer></script>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>

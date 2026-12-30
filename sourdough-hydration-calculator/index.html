@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sourdough Hydration Calculator — True Hydration</title>
+<meta name="description" content="True sourdough hydration including starter flour and water, or build a dough to a target weight and hydration. Grams, ounces, printable plan.">
+<link rel="canonical" href="https://bake.devtechlabs.xyz/sourdough-hydration-calculator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6b3410">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bake Calculators by DevTech Labs">
+<meta property="og:title" content="Sourdough Hydration Calculator — True Hydration">
+<meta property="og:description" content="True sourdough hydration including starter flour and water, or build a dough to a target weight and hydration. Grams, ounces, printable plan.">
+<meta property="og:url" content="https://bake.devtechlabs.xyz/sourdough-hydration-calculator/">
+<meta property="og:image" content="https://bake.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bake.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Sourdough Hydration Calculator — True Hydration">
+<meta name="twitter:description" content="True sourdough hydration including starter flour and water, or build a dough to a target weight and hydration. Grams, ounces, printable plan.">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bake.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Sourdough hydration calculator", "item": "https://bake.devtechlabs.xyz/sourdough-hydration-calculator/"}]}]</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav"><a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Bake Calculators<small>by DevTech Labs</small></span></a><nav aria-label="Main"><a href="/sourdough-hydration-calculator/" aria-current="page">Hydration</a><a href="/starter-feeding-calculator/">Starter feeding</a><a href="/bakers-percentage-calculator/">Baker's %</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main><div class="wrap"><p class="crumbs"><a href="/">Home</a> › Sourdough hydration calculator</p><h1>Sourdough Hydration Calculator</h1>
+<p class="lede">Work out your dough's <strong>true hydration</strong> — including the flour and water inside the starter — or start from a target dough weight and hydration and get the exact weights to add. Grams and ounces, with a printable bake plan.</p>
+<section class="calc" aria-label="Hydration calculator">
+<fieldset><legend>Mode</legend><div class="seg">
+<label><input type="radio" name="hmode" value="check" checked><span>Check my dough</span></label>
+<label><input type="radio" name="hmode" value="target"><span>Target hydration</span></label>
+</div></fieldset>
+<div id="check-fields"><div class="fields">
+<div class="field"><label for="flour">Flour to add (g)</label><input id="flour" type="number" min="0" step="any" value="500"></div>
+<div class="field"><label for="water">Water to add (g)</label><input id="water" type="number" min="0" step="any" value="350"></div>
+<div class="field"><label for="starter">Starter weight (g)</label><input id="starter" type="number" min="0" step="any" value="100"></div>
+<div class="field"><label for="starter-hyd">Starter hydration (%)<span class="hint">100% = equal flour and water</span></label><input id="starter-hyd" type="number" min="0" step="any" value="100"></div>
+<div class="field"><label for="salt">Salt (g)</label><input id="salt" type="number" min="0" step="any" value="10"></div>
+</div></div>
+<div id="target-fields" hidden><div class="fields">
+<div class="field"><label for="t-dough">Target dough weight (g)</label><input id="t-dough" type="number" min="0" step="any" value="885"></div>
+<div class="field"><label for="t-hydration">Target hydration (%)</label><input id="t-hydration" type="number" min="0" step="any" value="75"></div>
+<div class="field"><label for="t-starter-pct">Starter (% of total flour)<span class="hint">20% is a common starting point</span></label><input id="t-starter-pct" type="number" min="0" step="any" value="20"></div>
+<div class="field"><label for="t-salt-pct">Salt (% of total flour)</label><input id="t-salt-pct" type="number" min="0" step="any" value="2"></div>
+<div class="field"><label for="t-starter-hyd">Starter hydration (%)</label><input id="t-starter-hyd" type="number" min="0" step="any" value="100"></div>
+</div></div>
+<div class="results" aria-live="polite"><h3>Results</h3>
+<p class="big" id="big-result">True hydration: 72.7%</p>
+<div class="result-grid">
+<div class="stat"><b id="r-total-flour">—</b><span>Total flour</span></div>
+<div class="stat"><b id="r-total-water">—</b><span>Total water</span></div>
+<div class="stat"><b id="r-starter-split">—</b><span>Inside the starter</span></div>
+<div class="stat"><b id="r-dough">—</b><span>Total dough</span></div>
+<div class="stat"><b id="r-salt-pct">—</b><span>Salt</span></div>
+<div class="stat"><b id="r-simple">—</b><span>Simple hydration</span></div>
+</div></div>
+<div class="shop"><h3>Your bake plan</h3>
+<pre id="bake-plan">Your plan will appear here.</pre>
+<div class="btnrow"><button class="btn" id="copy-plan" type="button">Copy bake plan</button><button class="btn secondary" id="print-plan" type="button">Print bake plan</button></div>
+<p class="small">Saved values stay in this browser (localStorage) so the three calculators share your flour, water, starter and hydration. Nothing is uploaded.</p></div>
+</section>
+<h2>Quick answer</h2>
+<p>Hydration is <strong>total water ÷ total flour × 100</strong>, and “total” must include the starter. With 500 g flour, 350 g water and 100 g of 100%-hydration starter, the starter adds 50 g flour and 50 g water, so the true hydration is 400 ÷ 550 = <strong>72.7%</strong> — not the 70% you get by ignoring the starter. Most home sourdough loaves sit between 68% and 78%.</p>
+<h2>How to use this calculator</h2>
+<ol class="steps">
+<li><strong>Check my dough:</strong> enter the flour, water and starter you plan to add, plus your starter's hydration (100% if you feed equal weights of flour and water). You get true hydration, total flour and water, the starter split, salt as a percentage of flour, and total dough weight.</li>
+<li><strong>Target hydration:</strong> enter the finished dough weight you want, the hydration, how much starter to use as a percentage of total flour, and salt percentage. You get the exact flour, water, starter and salt to weigh out.</li>
+<li>Copy or print the bake plan. Your flour, water, starter and hydration are saved in this browser and picked up by the <a href="/starter-feeding-calculator/">feeding calculator</a> and the <a href="/bakers-percentage-calculator/">baker's percentage calculator</a>.</li>
+</ol>
+<h2>The formula</h2>
+<div class="formula">Flour in starter = starter ÷ (1 + starter hydration ÷ 100)<br>
+Water in starter = starter − flour in starter<br>
+True hydration = (added water + water in starter) ÷ (added flour + flour in starter) × 100</div>
+<p>In target mode the same equations run backwards: total flour = dough weight ÷ (1 + hydration + salt%), total water = total flour × hydration, and the starter's flour and water are subtracted from what you add.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — the classic country loaf</h3>
+<p>500 g flour, 350 g water, 100 g starter at 100% hydration, 10 g salt. The starter contributes 50 g flour and 50 g water. Total flour 550 g, total water 400 g, true hydration 400 ÷ 550 = <strong>72.7%</strong>. Salt is 10 ÷ 550 = 1.8% of total flour, and the dough weighs 960 g.</p>
+<h3>Example 2 — a stiff starter changes everything</h3>
+<p>500 g flour, 340 g water, 100 g starter kept stiff at 50% hydration. That starter is 66.7 g flour and 33.3 g water, so totals are 566.7 g flour and 373.3 g water: hydration 373.3 ÷ 566.7 = <strong>65.9%</strong>. The same recipe with a liquid starter would be noticeably wetter — which is why the starter's own hydration is an input, not an afterthought.</p>
+<h3>Example 3 — building a dough to a target</h3>
+<p>You want an 885 g dough at 75% hydration, with starter at 20% of total flour and salt at 2%. Total flour = 885 ÷ 1.77 = 500 g; total water = 375 g; starter = 100 g (50 g flour, 50 g water); salt = 10 g. So you weigh out <strong>450 g flour, 325 g water, 100 g starter and 10 g salt</strong> — and the finished dough is exactly 885 g at a true 75%.</p>
+<h2>Hydration by bread type</h2>
+<div class="tablewrap"><table>
+<tr><th>Bread</th><th class="num">Typical true hydration</th><th>What it feels like</th></tr>
+<tr><td>Bagels and stiff sandwich doughs</td><td class="num">55–62%</td><td>Firm, smooth, easy to shape; tight crumb</td></tr>
+<tr><td>Everyday sandwich loaf</td><td class="num">62–68%</td><td>Soft but manageable; fine, even crumb</td></tr>
+<tr><td>Beginner sourdough boule</td><td class="num">68–75%</td><td>Tacky, holds shape with folds; open-ish crumb</td></tr>
+<tr><td>Country sourdough, strong flour</td><td class="num">75–80%</td><td>Slack and sticky; needs confident handling</td></tr>
+<tr><td>Ciabatta and very wet doughs</td><td class="num">80–90%+</td><td>Almost a batter; poured or folded, never kneaded</td></tr>
+</table></div>
+<p>These are starting ranges, not rules: wholemeal and rye flours absorb more water, and a weak all-purpose flour can feel soupy at a hydration a strong bread flour handles easily. Change one thing at a time, in 2–3% steps.</p>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Ignoring the starter.</strong> The single biggest hydration error. A big dose of liquid starter can add 3–5 percentage points you never counted.</li>
+<li><strong>Counting cups instead of grams.</strong> A cup of flour can vary by 20% depending on how it was scooped. Hydration maths only works by weight.</li>
+<li><strong>Chasing a number your flour cannot hold.</strong> If the dough tears and spreads at 78%, your flour is telling you its limit. Drop to 72% and build skill there.</li>
+<li><strong>Adding all the water at once.</strong> Holding back 20–30 g and adding it after the flour has hydrated (bassinage) makes wet doughs far easier to mix.</li>
+<li><strong>Forgetting salt percentage.</strong> Salt is usually about 2% of total flour. Much less tastes flat and ferments fast; much more slows the rise.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>What is a good hydration for sourdough?</summary><p>For most home bakers with bread flour, 70–76% true hydration gives a good balance of open crumb and shapeable dough. Start near 70% if you are new, and raise it as your handling improves.</p></details>
+<details><summary>Why is my 75% dough so sticky?</summary><p>Possibly your flour is weaker or lower in protein than the recipe author's, your starter dose is large and liquid (raising true hydration above 75%), or the dough is warm and over-fermented. Check the true figure here, then try 3% less water.</p></details>
+<details><summary>How do I convert grams to ounces?</summary><p>Divide grams by 28.35. Every result and bake plan on this page already shows ounces alongside grams, so no separate conversion is needed.</p></details>
+<details><summary>Does hydration change baking time?</summary><p>Wetter doughs generally need a few extra minutes to bake through and crisp. Treat any time as an estimate: bake until the crust is deeply coloured and the loaf sounds hollow when tapped underneath.</p></details>
+<h2>Related calculators</h2><div class="grid"><a class="card" href="/starter-feeding-calculator/"><h3>Starter feeding calculator</h3><p>1:1:1, 1:2:2, 1:5:5 or custom ratios, target totals, reserve and discard.</p><p class="go">Open calculator →</p></a><a class="card" href="/bakers-percentage-calculator/"><h3>Baker's percentage calculator</h3><p>Turn any recipe into percentages of flour weight, then scale it up or down.</p><p class="go">Open calculator →</p></a></div>
+<h2>Reference</h2><p>The hydration equations above are standard baker's maths, shown in full so you can check them with a pocket calculator. For a trusted, regularly updated walkthrough of building and maintaining a starter, see <a href="https://www.kingarthurbaking.com/recipes/sourdough-starter-recipe" target="_blank" rel="noopener">King Arthur Baking — Sourdough Starter</a>. We link to it as a reference only; the wording and worked examples on this page are our own.</p><p class="updated">Last updated 30 December 2026 · Built by <a href="/about/">DevTech Labs</a> (Muhammad Hamza)</p></div></main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Bake Calculators</h3><p>Free sourdough and baking calculators — true hydration, starter feeding and baker's percentages that share one saved bake plan in your browser.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/sourdough-hydration-calculator/">Sourdough hydration calculator</a></li><li><a href="/starter-feeding-calculator/">Starter feeding calculator</a></li><li><a href="/bakers-percentage-calculator/">Baker's percentage calculator</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: timings depend on your kitchen temperature and starter strength. Judge readiness by look, smell and doubling, and discard any starter with mould or pink/orange streaks. Last updated 30 December 2026.</p>
+</div></footer>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/hydration.js" defer></script>
+<script src="/assets/i18n.js" defer></script>
+</body>
+</html>
