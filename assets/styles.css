@@ -151,3 +151,8 @@ header.site{--glass:rgba(255,255,255,.14);--glass-line:rgba(255,255,255,.30);--g
  .seg span{min-height:48px;font-size:.92rem;padding:8px 6px}
  footer.site{padding:32px 0 26px!important}
 }
+
+/* Recipe scaler 2026-12-31 */
+.scaled-table{min-width:560px}
+.calc h2{margin-top:0}
+.seg3 label{flex:1 1 0;min-width:0}.seg3 span{height:100%;font-size:.9rem;padding:8px 4px}

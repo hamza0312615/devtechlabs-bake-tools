@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bread Recipe Scaler — Scale by Loaves or Dough Weight</title>
+<meta name="description" content="Scale any bread recipe by loaf count, total dough weight or multiplier. Grams and ounces out, hydration and salt % checked and preserved.">
+<link rel="canonical" href="https://bake.devtechlabs.xyz/bread-recipe-scaler/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6b3410">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bake Calculators by DevTech Labs">
+<meta property="og:title" content="Bread Recipe Scaler — Scale by Loaves or Dough Weight">
+<meta property="og:description" content="Scale any bread recipe by loaf count, total dough weight or multiplier. Grams and ounces out, hydration and salt % checked and preserved.">
+<meta property="og:url" content="https://bake.devtechlabs.xyz/bread-recipe-scaler/">
+<meta property="og:image" content="https://bake.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bake.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Bread Recipe Scaler — Scale by Loaves or Dough Weight">
+<meta name="twitter:description" content="Scale any bread recipe by loaf count, total dough weight or multiplier. Grams and ounces out, hydration and salt % checked and preserved.">
+<link rel="stylesheet" href="/assets/styles.css?v=20261231ux3">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bake.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Bread recipe scaler", "item": "https://bake.devtechlabs.xyz/bread-recipe-scaler/"}]}]</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav"><a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Bake Calculators<small>by DevTech Labs</small></span></a><nav aria-label="Main"><a href="/sourdough-hydration-calculator/">Hydration</a><a href="/starter-feeding-calculator/">Starter feeding</a><a href="/bakers-percentage-calculator/">Baker's %</a><a href="/dough-temperature-calculator/">Dough temp</a><a href="/bread-recipe-scaler/" aria-current="page">Recipe scaler</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main><div class="wrap"><p class="crumbs"><a href="/">Home</a> › Bread recipe scaler</p><h1>Bread recipe scaler</h1>
+<p class="lede">One loaf recipe, but you need <strong>two 900 g loaves</strong> — or half a batch for a small tin? Enter the recipe in grams, say how much dough you want, and every ingredient is multiplied by the same factor, so <strong>hydration and salt percentage stay exactly as written</strong>.</p>
+<section class="calc" aria-label="Bread recipe scaler">
+<h2>Original recipe</h2>
+<div class="rows" id="rows"><div class="rowline" data-role="flour"><div class="field"><label for="n0">Ingredient name</label><input type="text" class="iname" id="n0" value="Flour"></div>
+<div class="field"><label for="w0">Weight (g)</label><input type="number" class="iweight" id="w0" min="0" step="any" value="500"></div><div class="pct">—</div></div><div class="rowline" data-role="water"><div class="field"><label for="n1">Ingredient name</label><input type="text" class="iname" id="n1" value="Water"></div>
+<div class="field"><label for="w1">Weight (g)</label><input type="number" class="iweight" id="w1" min="0" step="any" value="350"></div><div class="pct">—</div></div><div class="rowline" data-role="starter"><div class="field"><label for="n2">Ingredient name</label><input type="text" class="iname" id="n2" value="Starter"></div>
+<div class="field"><label for="w2">Weight (g)</label><input type="number" class="iweight" id="w2" min="0" step="any" value="100"></div><div class="pct">—</div></div><div class="rowline" data-role="salt"><div class="field"><label for="n3">Ingredient name</label><input type="text" class="iname" id="n3" value="Salt"></div>
+<div class="field"><label for="w3">Weight (g)</label><input type="number" class="iweight" id="w3" min="0" step="any" value="10"></div><div class="pct">—</div></div></div>
+<div class="btnrow"><button class="btn secondary" id="add-row" type="button">Add ingredient</button></div>
+<div class="fields" style="margin-top:16px"><div class="field"><label for="starter-hyd">Starter hydration (%)<span class="hint">100% = equal flour and water; set starter to 0 g for yeast dough</span></label><input id="starter-hyd" type="number" min="0" step="any" value="100"></div></div>
+<fieldset style="margin-top:20px"><legend>Scale mode</legend><div class="seg seg3">
+<label><input type="radio" name="scalemode" value="loaves" checked><span>Scale by loaves</span></label>
+<label><input type="radio" name="scalemode" value="total"><span>Target total dough</span></label>
+<label><input type="radio" name="scalemode" value="multiplier"><span>Multiplier</span></label>
+</div>
+<div class="fields" style="margin-top:16px">
+<div class="field" id="loaves-wrap"><label for="loaves">Number of loaves</label><input id="loaves" type="number" min="0" step="any" value="2"></div>
+<div class="field" id="loaf-weight-wrap"><label for="loaf-weight">Weight per loaf (g)<span class="hint">Dough weight before baking</span></label><input id="loaf-weight" type="number" min="0" step="any" value="900"></div>
+<div class="field" id="total-wrap" hidden><label for="target-total">Target total dough (g)</label><input id="target-total" type="number" min="0" step="any" value="1800"></div>
+<div class="field" id="mult-wrap" hidden><label for="multiplier">Multiplier<span class="hint">2 = double, 0.5 = half, 1.5 = one and a half</span></label><input id="multiplier" type="number" min="0" step="any" value="1.5"></div>
+</div></fieldset>
+<div class="results" aria-live="polite"><h2>Scaled recipe</h2>
+<p class="big" id="big-result">Scale ×1.875 → 1,800 g of dough</p>
+<div class="tablewrap"><table class="scaled-table"><thead><tr><th>Ingredient</th><th class="num">Original (g)</th><th class="num">Scaled (g)</th><th class="num">Scaled (oz)</th><th class="num">Weigh (rounded g)</th><th class="num">Baker's %</th></tr></thead><tbody id="scaled-body"></tbody></table></div>
+<div class="result-grid">
+<div class="stat"><b id="r-factor">—</b><span>Scale factor</span></div>
+<div class="stat"><b id="r-total">—</b><span>Scaled total dough</span></div>
+<div class="stat"><b id="r-hydration">—</b><span>True hydration, preserved</span></div>
+<div class="stat"><b id="r-salt">—</b><span>Salt check</span></div>
+</div>
+<p class="small" id="r-warn">Checks will appear here.</p></div>
+<div class="shop"><h3>Your bake plan</h3>
+<pre id="bake-plan">Your plan will appear here.</pre>
+<div class="btnrow"><button class="btn" id="copy-plan" type="button">Copy bake plan</button><button class="btn secondary" id="print-plan" type="button">Print bake plan</button></div>
+<p class="small">Your recipe and target are saved in this browser (localStorage), so the scaler reopens where you left it. Nothing is uploaded.</p></div>
+</section>
+<h2>Quick answer</h2>
+<p>A 960 g sourdough — 500 g flour, 350 g water, 100 g starter, 10 g salt — scaled to <strong>two 900 g loaves (1,800 g)</strong> uses factor 1,800 ÷ 960 = <strong>×1.875</strong>: <strong>937.5 g flour, 656.3 g water, 187.5 g starter, 18.8 g salt</strong>. True hydration stays <strong>72.7%</strong> and salt stays <strong>1.8%</strong> of total flour, because every ingredient moved by the same factor.</p>
+<h2>How to use this calculator</h2>
+<ol class="steps">
+<li>Enter the recipe <strong>as written, in grams</strong>: flour, water, starter (0 g for a yeast dough — rename the row to yeast if you like, but then set its weight and add salt in the salt row) and salt. Add rows for seeds, sugar, butter or anything else. The percentage beside each row is its baker's percentage of the added flour.</li>
+<li>Pick how you think about the batch: <strong>loaves × weight per loaf</strong> (what most home bakers actually want), a <strong>target total dough weight</strong> (for a tin or a mixer bowl limit), or a plain <strong>multiplier</strong> (double, half, ×1.5).</li>
+<li>Weigh the <strong>rounded</strong> column: amounts are rounded to what a kitchen scale can honestly show — 0.5 g steps for larger amounts, 0.1 g for salt and yeast. The exact column is there so you can check the maths.</li>
+<li>Read the <strong>salt and hydration checks</strong>. Scaling cannot change either percentage — if the warning fires, it was already true of the original recipe, and now is the cheap moment to fix it.</li>
+</ol>
+<h2>The formula</h2>
+<div class="formula">Scale factor = dough you want ÷ dough the recipe makes
+&nbsp;&nbsp;loaves mode: dough you want = loaves × weight per loaf
+Scaled ingredient = original ingredient × scale factor
+True hydration = (water + water in starter) ÷ (flour + flour in starter) × 100</div>
+<p>That is the whole trick, and it is why scaling by weight is exact while scaling by cups is not: a cup of flour can vary by 20% depending on how it was scooped, but 937.5 g is 937.5 g. If your recipe is written in cups, convert it to grams once — then every future batch size is one multiplication. To see the recipe as percentages instead, use the <a href="/bakers-percentage-calculator/">baker's percentage calculator</a>; to work out the starter split in detail, the <a href="/sourdough-hydration-calculator/">hydration calculator</a>.</p>
+<h2>Worked examples</h2>
+<h3>Example 1 — one sourdough loaf becomes two 900 g loaves</h3>
+<p>Flour 500 g, water 350 g, starter 100 g at 100% hydration, salt 10 g: total 960 g. Two 900 g loaves need 1,800 g, factor ×1.875. Scaled: <strong>937.5 g flour, 656.3 g water, 187.5 g starter, 18.8 g salt</strong>. True hydration is (350 + 50) ÷ (500 + 50) = <strong>72.7%</strong> before and after; salt is 10 ÷ 550 = <strong>1.8%</strong> of total flour, inside the usual 1.8–2.2% range.</p>
+<h3>Example 2 — halving a yeast loaf with the multiplier</h3>
+<p>Flour 500 g, water 330 g, salt 10 g, instant yeast 6 g: total 846 g, hydration 66%, salt 2.0%. Multiplier 0.5 gives <strong>250 g flour, 165 g water, 5 g salt, 3 g yeast</strong> — 423 g of dough for a small tin. The 3 g of yeast is exactly why the rounded column keeps 0.1 g precision for small amounts: rounding it to 5 g would nearly double the yeast.</p>
+<h3>Example 3 — a big batch down to one 900 g tin loaf</h3>
+<p>Flour 1,000 g, water 700 g, salt 20 g, yeast 10 g: total 1,730 g. Target total 900 g gives factor 900 ÷ 1,730 = ×0.520. Scaled: <strong>520.2 g flour, 364.2 g water, 10.4 g salt, 5.2 g yeast</strong>. Hydration stays 70% and salt stays 2.0% — the loaf is smaller, the recipe is identical.</p>
+<h2>Reference table</h2>
+<p>The 960 g sourdough from Example 1 (500 / 350 / 100 / 10) at common batch sizes:</p>
+<div class="tablewrap"><table><thead><tr><th>Batch</th><th class="num">Factor</th><th class="num">Flour (g)</th><th class="num">Water (g)</th><th class="num">Starter (g)</th><th class="num">Salt (g)</th></tr></thead><tbody>
+<tr><td>1 × 700 g loaf</td><td class="num">×0.729</td><td class="num">364.6</td><td class="num">255.2</td><td class="num">72.9</td><td class="num">7.3</td></tr>
+<tr><td>1 × 900 g loaf</td><td class="num">×0.938</td><td class="num">468.8</td><td class="num">328.1</td><td class="num">93.8</td><td class="num">9.4</td></tr>
+<tr><td>2 × 800 g loaves</td><td class="num">×1.667</td><td class="num">833.3</td><td class="num">583.3</td><td class="num">166.7</td><td class="num">16.7</td></tr>
+<tr><td>2 × 900 g loaves</td><td class="num">×1.875</td><td class="num">937.5</td><td class="num">656.3</td><td class="num">187.5</td><td class="num">18.8</td></tr>
+<tr><td>3 × 900 g loaves</td><td class="num">×2.813</td><td class="num">1,406.3</td><td class="num">984.4</td><td class="num">281.3</td><td class="num">28.1</td></tr>
+<tr><td>4 × 900 g loaves</td><td class="num">×3.750</td><td class="num">1,875</td><td class="num">1,312.5</td><td class="num">375</td><td class="num">37.5</td></tr>
+</tbody></table></div>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Scaling everything except the salt or yeast.</strong> "Double the flour and water, keep the salt" quietly halves the salt percentage — the dough ferments faster and tastes flat. One factor, every ingredient, no exceptions.</li>
+<li><strong>Rounding small ingredients to whole grams.</strong> 5.2 g of yeast rounded to 5 g is fine; 3 g rounded to 5 g is a different recipe. Weigh salt and yeast to 0.1 g when the batch is small.</li>
+<li><strong>Assuming timings scale too.</strong> Percentages are preserved; fermentation is not. A double batch holds its warmth and often bulks faster, a half batch cools and slows. Judge by rise and feel, and use the <a href="/dough-temperature-calculator/">dough temperature calculator</a> to keep the starting temperature on target at any size.</li>
+<li><strong>Forgetting the starter is flour and water.</strong> Hydration judged on added water alone understates the real figure. This page splits the starter at the hydration you enter; the <a href="/starter-feeding-calculator/">feeding calculator</a> makes sure you actually have the scaled starter amount ready.</li>
+<li><strong>Scaling past your bowl, tin or oven.</strong> ×4 of a 960 g recipe is 3.8 kg of dough. The maths is happy; a 4-litre mixer bowl is not. Check capacity before you mix, not after.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>Does scaling change the hydration or salt percentage?</summary><p>No — that is the point. Every ingredient is multiplied by the same factor, so every ratio in the recipe is preserved exactly. The checks on this page verify the original recipe's hydration and salt percentage, which the scaled batch inherits.</p></details>
+<details><summary>What loaf weight should I enter?</summary><p>The dough weight before baking, not the finished loaf. A typical home sourdough is 800–950 g of dough; a sandwich tin loaf is often 700–900 g depending on the tin. Bread loses roughly 10–15% of its weight in the oven, so a 900 g dough gives roughly a 780–810 g loaf.</p></details>
+<details><summary>Can I scale a recipe written in cups?</summary><p>Convert it to grams first — flour, water and salt by weight — then scale. Scaling cup measures multiplies the scooping error along with the recipe. Once it is in grams, every batch size after that is exact.</p></details>
+<details><summary>Why is there a rounded column?</summary><p>Because 656.25 g cannot be weighed on a normal kitchen scale, and pretending otherwise helps nobody. The rounded column uses 0.5 g steps (0.1 g under 10 g); the total may differ from the exact target by a gram or two, which no loaf will ever notice.</p></details>
+<h2>Related calculators</h2><div class="grid"><a class="card" href="/bakers-percentage-calculator/"><h3>Baker's percentage calculator</h3><p>Turn any recipe into percentages of flour weight, then scale it up or down.</p><p class="go">Open calculator →</p></a><a class="card" href="/sourdough-hydration-calculator/"><h3>Sourdough hydration calculator</h3><p>True hydration including the flour and water inside your starter — or work backwards from a target dough.</p><p class="go">Open calculator →</p></a><a class="card" href="/starter-feeding-calculator/"><h3>Starter feeding calculator</h3><p>1:1:1, 1:2:2, 1:5:5 or custom ratios, with reserve and discard worked out.</p><p class="go">Open calculator →</p></a><a class="card" href="/dough-temperature-calculator/"><h3>Dough temperature calculator</h3><p>Desired dough temperature in, mixing-water temperature out — at any batch size.</p><p class="go">Open calculator →</p></a></div>
+<h2>Reference</h2><p>Scaling by a single factor with flour as the 100% reference is standard baker's math; the equations and examples above are shown in full so you can check every number. For a trusted walkthrough, see <a href="https://www.kingarthurbaking.com/comment/557616" target="_blank" rel="noopener">King Arthur Baking — Baker's percentage</a>. We link to it as a reference only; the wording and worked examples on this page are our own.</p><p class="updated">Last updated 31 December 2026 · Built by <a href="/about/">DevTech Labs</a> (Muhammad Hamza)</p></div></main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Bake Calculators</h3><p>Free sourdough and baking calculators — true hydration, starter feeding, baker's percentages, dough temperature and recipe scaling that share one saved bake plan in your browser.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/sourdough-hydration-calculator/">Sourdough hydration calculator</a></li><li><a href="/starter-feeding-calculator/">Starter feeding calculator</a></li><li><a href="/bakers-percentage-calculator/">Baker's percentage calculator</a></li><li><a href="/dough-temperature-calculator/">Dough temperature calculator</a></li><li><a href="/bread-recipe-scaler/">Bread recipe scaler</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: timings depend on your kitchen temperature and starter strength. Judge readiness by look, smell and doubling, and discard any starter with mould or pink/orange streaks. Last updated 31 December 2026.</p>
+</div></footer>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/scaler.js" defer></script>
+<script src="/assets/i18n.js?v=20261231ux3" defer></script>
+</body>
+</html>
