@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://bake.devtechlabs.xyz/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://bake.devtechlabs.xyz/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://bake.devtechlabs.xyz/sourdough-hydration-calculator/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://bake.devtechlabs.xyz/starter-feeding-calculator/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://bake.devtechlabs.xyz/bakers-percentage-calculator/</loc><lastmod>2026-12-30</lastmod></url>
@@ -11,4 +11,5 @@
   <url><loc>https://bake.devtechlabs.xyz/terms/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://bake.devtechlabs.xyz/dough-temperature-calculator/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://bake.devtechlabs.xyz/bread-recipe-scaler/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://bake.devtechlabs.xyz/yeast-converter/</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>
