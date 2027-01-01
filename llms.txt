@@ -1,0 +1,17 @@
+# Bake Calculators by DevTech Labs
+
+> Free calculators by DevTech Labs (founder: Muhammad Hamza). No sign-up; calculations run in the browser.
+
+## Pages
+- https://bake.devtechlabs.xyz/
+- https://bake.devtechlabs.xyz/sourdough-hydration-calculator/
+- https://bake.devtechlabs.xyz/starter-feeding-calculator/
+- https://bake.devtechlabs.xyz/bakers-percentage-calculator/
+- https://bake.devtechlabs.xyz/about/
+- https://bake.devtechlabs.xyz/contact/
+- https://bake.devtechlabs.xyz/privacy-policy/
+- https://bake.devtechlabs.xyz/cookie-policy/
+- https://bake.devtechlabs.xyz/terms/
+- https://bake.devtechlabs.xyz/dough-temperature-calculator/
+- https://bake.devtechlabs.xyz/bread-recipe-scaler/
+- https://bake.devtechlabs.xyz/yeast-converter/
