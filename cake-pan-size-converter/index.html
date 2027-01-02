@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cake Pan Size Converter — Batter, Eggs &amp; Bake Time</title>
+<meta name="description" content="Convert a cake recipe to a different pan size: exact batter multiplier, fill check, leftover cupcakes, egg scaling in grams and the bake-time change.">
+<link rel="canonical" href="https://bake.devtechlabs.xyz/cake-pan-size-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6b3410">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bake Calculators by DevTech Labs">
+<meta property="og:title" content="Cake Pan Size Converter — Batter, Eggs &amp; Bake Time">
+<meta property="og:description" content="Convert a cake recipe to a different pan size: exact batter multiplier, fill check, leftover cupcakes, egg scaling in grams and the bake-time change.">
+<meta property="og:url" content="https://bake.devtechlabs.xyz/cake-pan-size-converter/">
+<meta property="og:image" content="https://bake.devtechlabs.xyz/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bake.devtechlabs.xyz/og.png">
+<meta name="twitter:title" content="Cake Pan Size Converter — Batter, Eggs &amp; Bake Time">
+<meta name="twitter:description" content="Convert a cake recipe to a different pan size: exact batter multiplier, fill check, leftover cupcakes, egg scaling in grams and the bake-time change.">
+<link rel="stylesheet" href="/assets/styles.css?v=20270101navfix">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bake.devtechlabs.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Cake pan size converter", "item": "https://bake.devtechlabs.xyz/cake-pan-size-converter/"}]}]</script>
+</head>
+<body>
+<header class="site"><div class="wrap nav"><a class="brand" href="/"><img class="logo-mark" src="/logo.svg" width="38" height="38" alt="" aria-hidden="true"><span>Bake Calculators<small>by DevTech Labs</small></span></a><nav aria-label="Main"><a href="/sourdough-hydration-calculator/">Hydration</a><a href="/starter-feeding-calculator/">Starter feeding</a><a href="/bakers-percentage-calculator/">Baker's %</a><a href="/dough-temperature-calculator/">Dough temp</a><a href="/bread-recipe-scaler/">Recipe scaler</a><a href="/yeast-converter/">Yeast</a><a href="/cake-pan-size-converter/" aria-current="page">Pan size</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>
+<main><div class="wrap"><p class="crumbs"><a href="/">Home</a> › Cake pan size converter</p><h1>Cake pan size converter</h1>
+<p class="lede">Recipe written for a <strong>9-inch round</strong>, cupboard has an <strong>8-inch</strong>? Enter both pans and get the exact multiplier for every ingredient, whether the batter fits, what to do with the leftover, how to scale the eggs — and how the bake time changes if you don't scale at all.</p>
+<section class="calc" aria-label="Cake pan size converter">
+<fieldset style="margin-bottom:12px"><legend>Recipe pan</legend><div class="fields" style="grid-template-columns:1fr 1fr">
+<div class="field"><label for="from-shape">Shape</label><select id="from-shape"><option value="round" selected>Round</option><option value="square">Square</option><option value="rect">Rectangle / loaf</option></select></div>
+<div class="field"><label for="from-a">Diameter / length (in)</label><input id="from-a" type="number" min="0" step="any" value="9"></div>
+<div class="field"><label for="from-b">Width (in)<span class="hint">Rectangle only</span></label><input id="from-b" type="number" min="0" step="any" value="9"></div>
+<div class="field"><label for="from-depth">Depth (in)</label><input id="from-depth" type="number" min="0" step="any" value="2"></div>
+<div class="field"><label for="from-count">Number of pans</label><input id="from-count" type="number" min="1" step="1" value="1"></div>
+</div></fieldset>
+<fieldset style="margin-bottom:12px"><legend>Pan you have</legend><div class="fields" style="grid-template-columns:1fr 1fr">
+<div class="field"><label for="to-shape">Shape</label><select id="to-shape"><option value="round" selected>Round</option><option value="square">Square</option><option value="rect">Rectangle / loaf</option></select></div>
+<div class="field"><label for="to-a">Diameter / length (in)</label><input id="to-a" type="number" min="0" step="any" value="8"></div>
+<div class="field"><label for="to-b">Width (in)<span class="hint">Rectangle only</span></label><input id="to-b" type="number" min="0" step="any" value="8"></div>
+<div class="field"><label for="to-depth">Depth (in)</label><input id="to-depth" type="number" min="0" step="any" value="2"></div>
+<div class="field"><label for="to-count">Number of pans</label><input id="to-count" type="number" min="1" step="1" value="1"></div>
+</div></fieldset>
+<div class="fields" style="margin-top:16px;grid-template-columns:1fr 1fr">
+<div class="field"><label for="batter-cups">Batter in recipe (cups)<span class="hint">Leave 0 to estimate two-thirds full</span></label><input id="batter-cups" type="number" min="0" step="any" value="5.9"></div>
+<div class="field"><label for="bake-minutes">Recipe bake time (min)</label><input id="bake-minutes" type="number" min="0" step="any" value="35"></div>
+<div class="field"><label for="oven-temp">Oven temperature (°F)</label><input id="oven-temp" type="number" min="0" step="any" value="350"></div>
+<div class="field"><label for="eggs">Eggs in recipe</label><input id="eggs" type="number" min="0" step="any" value="3"></div>
+</div>
+<div class="results" aria-live="polite"><h2>Converted amounts</h2>
+<p class="big" id="big-result">Multiply every ingredient by 0.79×</p>
+<div class="result-grid">
+<div class="stat"><b id="r-areas">—</b><span>Pan floor area</span></div>
+<div class="stat"><b id="r-batter">—</b><span>Batter, before → after</span></div>
+<div class="stat"><b id="r-fill">—</b><span>Fill level</span></div>
+</div>
+<div id="r-notes"></div></div>
+<div class="shop"><h3>Your pan plan</h3>
+<pre id="bake-plan">Your plan will appear here.</pre>
+<div class="btnrow"><button class="btn" id="copy-plan" type="button">Copy bake plan</button><button class="btn secondary" id="print-plan" type="button">Print bake plan</button></div>
+<p class="small">Your pan sizes are saved in this browser (localStorage), so the converter reopens where you left it. Nothing is uploaded.</p></div>
+</section>
+<h2>Quick answer</h2>
+<p>A <strong>9-inch round pan has 63.6 sq in</strong> of floor; an <strong>8-inch round has 50.3</strong>. Divide: 50.3 ÷ 63.6 = <strong>0.79</strong> — make about <strong>three-quarters of the recipe</strong> and the cake bakes at the same depth, same temperature, about the same time. Pour the full batch in unscaled and roughly <strong>1.3 cups sit above the safe two-thirds line</strong>: that is about <strong>4 cupcakes</strong> of batter, and the deeper cake needs roughly <strong>42–46 minutes instead of 35</strong>. Three eggs at 0.79× become <strong>2.37 eggs — weigh 119 g of beaten egg</strong>, or use 2 whole eggs plus about 19 g of a third.</p>
+<h2>How to use this calculator</h2>
+<ol class="steps">
+<li>Enter the <strong>recipe pan</strong> and the <strong>pan you have</strong> — shape, inside diameter or length, width for rectangles, depth, and how many pans (two 9-inch layers count as 2).</li>
+<li>Add the <strong>batter amount</strong> if the recipe states it, or leave 0 and the calculator estimates a pan filled two-thirds. Add bake time, temperature and egg count for the time and egg guidance.</li>
+<li>Multiply <strong>every ingredient</strong> by the factor — flour, sugar, fat, liquid, leavening, salt. Weigh where you can; a factor like 0.79 is painless on a scale and miserable in cups.</li>
+<li>Check the <strong>fill level</strong>: 50–67% of rim volume is the working zone. Over two-thirds risks overflow; under 40% bakes thin and dry.</li>
+</ol>
+<h2>The formula</h2>
+<div class="formula">Round area = π × (diameter ÷ 2)² &nbsp;·&nbsp; Square = side² &nbsp;·&nbsp; Rectangle = length × width
+Multiplier = your pan area ÷ recipe pan area &nbsp;(same batter depth)
+Batter depth (in) = cups × 14.44 ÷ area (sq in)
+Working capacity = pan volume × ⅔ &nbsp;·&nbsp; 1 cup = 14.44 cubic inches
+Bake time: +10–15 min per extra ½ in depth, −8–12 min per ½ in shallower
+Eggs: scale by the factor, then weigh — 1 large egg ≈ 50 g beaten</div>
+<p>Three different numbers do three different jobs, and mixing them up is where pan swaps go wrong: <strong>area</strong> tells you how much batter to make, <strong>volume</strong> tells you whether it fits, and <strong>depth</strong> tells you how long it bakes. Scaling by area keeps depth — and therefore time and temperature — unchanged. Scaling by volume only matches when both pans are the same depth. To scale the ingredient list itself once you have the factor, the <a href="/bread-recipe-scaler/">recipe scaler</a> does the arithmetic; for yeast-leavened bakes, check the scaled yeast in the <a href="/yeast-converter/">yeast converter</a>.</p>
+<h2>Pan area and capacity chart</h2>
+<p>Areas are floor area; capacity is rim-full volume at the stated depth, and working capacity is the two-thirds figure to plan against. Measure inside the pan, not across the rim.</p>
+<div class="tablewrap"><table><thead><tr><th>Pan</th><th>Area (sq in)</th><th>Rim-full (cups)</th><th>Working ⅔ (cups)</th><th>vs 9-in round</th></tr></thead><tbody>
+<tr><td>6-in round, 2 in deep</td><td>28.3</td><td>3.9</td><td>2.6</td><td>0.44×</td></tr>
+<tr><td>8-in round, 2 in deep</td><td>50.3</td><td>7.0</td><td>4.6</td><td>0.79×</td></tr>
+<tr><td>9-in round, 2 in deep</td><td>63.6</td><td>8.8</td><td>5.9</td><td>1.00×</td></tr>
+<tr><td>10-in round, 2 in deep</td><td>78.5</td><td>10.9</td><td>7.3</td><td>1.23×</td></tr>
+<tr><td>8×8-in square, 2 in deep</td><td>64.0</td><td>8.9</td><td>5.9</td><td>1.01×</td></tr>
+<tr><td>9×9-in square, 2 in deep</td><td>81.0</td><td>11.2</td><td>7.5</td><td>1.27×</td></tr>
+<tr><td>9×13-in rectangle, 2 in deep</td><td>117.0</td><td>16.2</td><td>10.8</td><td>1.84×</td></tr>
+<tr><td>9×5-in loaf, 2.75 in deep</td><td>45.0</td><td>8.6</td><td>5.7</td><td>0.71×</td></tr>
+<tr><td>Two 9-in rounds, 2 in deep</td><td>127.2</td><td>17.6</td><td>11.8</td><td>2.00×</td></tr>
+</tbody></table></div>
+<h2>Worked examples</h2>
+<h3>Example 1 — 9-inch round recipe, 8-inch pan in hand</h3>
+<p>Factor = 50.3 ÷ 63.6 = <strong>0.79×</strong>. A 5.9-cup batter becomes <strong>4.7 cups</strong>, filling the 8-inch pan to about 67% — the top of the working zone, so a tall-rising batter may still want a parchment collar. Depth stays 1.34 in, so <strong>350°F for about 35 minutes</strong> stands; check 5 minutes early. Eggs: 3 × 0.79 = <strong>2.37 eggs = 119 g beaten</strong>. Don't want to scale? Bake the excess ~1.3 cups as <strong>4 cupcakes</strong> and give the deeper pan cake <strong>42–46 minutes</strong>.</p>
+<h3>Example 2 — 9×13 sheet cake into two 9-inch layers</h3>
+<p>Sheet area 117 sq in; two 9-inch rounds total 127.2 sq in. Factor = 127.2 ÷ 117 = <strong>1.09×</strong> — inside the 0.9–1.1 band where baking the recipe <strong>as written</strong> is the honest answer: layers come out a touch thinner, depth drops from 1.34 to about 1.23 in, so start checking a few minutes before the sheet-cake time. No egg surgery, no leftover batter.</p>
+<h3>Example 3 — 8×8 square recipe, 9-inch round pan</h3>
+<p>Square area 64.0 sq in, round 63.6 sq in: factor <strong>0.99×</strong>. This is the classic near-perfect swap — bake it exactly as written, same time and temperature. The shapes differ, the batter depth does not, and depth is what the oven sees.</p>
+<h2>Common mistakes</h2>
+<ul class="tight">
+<li><strong>Scaling by diameter instead of area.</strong> 8 ÷ 9 = 0.89 feels right and is wrong; area scales with the square, (8 ÷ 9)² = 0.79. The diameter shortcut overfills the smaller pan by about an eighth of the batter.</li>
+<li><strong>Scaling by volume when depths differ.</strong> A deep loaf pan and a shallow round can hold the same cups at very different batter depths — and depth, not volume, sets bake time. Scale by area, then check fill.</li>
+<li><strong>Rounding eggs to whole numbers without weighing.</strong> 2.37 eggs rounded to 2 quietly removes about 16% of the egg; rounded to 3 adds 27%. Beaten egg by weight (50 g per large egg) removes the guess.</li>
+<li><strong>Filling past two-thirds “because it fits”.</strong> Batter rises. Rim-full on the counter is overflow in the oven — the excess-cupcake route above is the fix, not a baking sheet underneath and hope.</li>
+<li><strong>Keeping the time when depth changed.</strong> Unscaled batter in a smaller pan is deeper batter: it needs the extra minutes (and sometimes 25°F less) or the centre stays wet under a dark top. Judge with a skewer, not the clock alone.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<details><summary>Can I bake a 9-inch cake recipe in an 8-inch pan without scaling?</summary><p>Yes, with two adjustments: hold back about 1.3 cups of batter (roughly 4 cupcakes) so the pan stays at two-thirds full, and allow about 42–46 minutes instead of 35 because the batter sits about 0.35 in deeper. Or scale everything by 0.79× and keep the original time.</p></details>
+<details><summary>What size pan equals a 9×13?</summary><p>Two 9-inch round pans total 127.2 sq in against the 9×13's 117 — about 9% more area, close enough to bake the recipe as written for slightly thinner layers. One 9×9 square (81 sq in) is only 0.69× of a 9×13, so that swap needs scaling down or a second pan.</p></details>
+<details><summary>Do I scale baking powder and soda by the same factor?</summary><p>For ordinary swaps (roughly 0.5× to 1.5×), yes — scale leavening, salt and spices with everything else. For very large batches over about 2×, many bakers hold chemical leavening slightly under the full multiple because a big, deep cake can over-rise and sink; treat that as a test-bake adjustment, not a rule.</p></details>
+<details><summary>How do I measure my pan?</summary><p>Measure inside, across the top opening for diameter or length and width, and inside depth from base to rim. Outside and rim measurements overstate area — a “9-inch” pan measured across the rim can be 8.5 inches inside, which is a 0.89× area difference before you start.</p></details>
+<details><summary>What about Bundt and tube pans?</summary><p>The centre tube removes floor area and heats batter from the inside, so area maths overstates capacity and understates speed. Use the maker's stated cup capacity, fill to about two-thirds (Bundts often allow three-quarters), and start checking earlier than a solid pan of the same depth.</p></details>
+<h2>Related calculators</h2><div class="grid"><a class="card" href="/bread-recipe-scaler/"><h3>Bread recipe scaler</h3><p>Apply the pan factor to the whole ingredient list by multiplier, loaf count or total dough weight.</p><p class="go">Open calculator →</p></a><a class="card" href="/bakers-percentage-calculator/"><h3>Baker's percentage calculator</h3><p>See the scaled recipe as percentages of flour weight, so ratios survive any pan.</p><p class="go">Open calculator →</p></a><a class="card" href="/dough-temperature-calculator/"><h3>Dough temperature calculator</h3><p>For yeasted bakes in the new pan: desired dough temperature in, mixing-water temperature out.</p><p class="go">Open calculator →</p></a><a class="card" href="/yeast-converter/"><h3>Yeast converter</h3><p>Scaled the recipe? Convert the yeast between instant, active dry and fresh by weight.</p><p class="go">Open calculator →</p></a></div>
+<h2>Reference</h2><p>The method stated in full above — area ratio for amount, two-thirds working capacity for fit, depth for time (+10–15 minutes per extra half inch, 25°F less when much deeper) — is the standard pan-substitution approach; every number on this page can be checked from the formulas shown. For a worked guide to the same method, see <a href="https://bakingresources.com/how-to-substitute-cake-pan-sizes/" target="_blank" rel="noopener">Baking Resources — How to Substitute Cake Pan Sizes and Adjust Bake Time</a>. We link to it as a reference only; the wording, egg-weighing and leftover-cupcake guidance on this page are our own.</p><p class="updated">Last updated 2 January 2027 · Built by <a href="/about/">DevTech Labs</a> (Muhammad Hamza)</p></div></main>
+<footer class="site"><div class="wrap">
+<div class="footgrid">
+<div><h3>Bake Calculators</h3><p>Free sourdough and baking calculators — true hydration, starter feeding, baker's percentages, dough temperature, recipe scaling, yeast conversion and pan sizes that share one saved bake plan in your browser.</p><p class="small">© 2026 DevTech Labs · Muhammad Hamza</p></div>
+<div><h3>Calculators</h3><ul><li><a href="/sourdough-hydration-calculator/">Sourdough hydration calculator</a></li><li><a href="/starter-feeding-calculator/">Starter feeding calculator</a></li><li><a href="/bakers-percentage-calculator/">Baker's percentage calculator</a></li><li><a href="/dough-temperature-calculator/">Dough temperature calculator</a></li><li><a href="/bread-recipe-scaler/">Bread recipe scaler</a></li><li><a href="/yeast-converter/">Yeast converter</a></li><li><a href="/cake-pan-size-converter/">Cake pan size converter</a></li></ul></div>
+<div><h3>Site</h3><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/cookie-policy/">Cookie policy</a></li><li><a href="/terms/">Terms &amp; disclaimer</a></li></ul></div>
+</div>
+<p class="small">Estimates only: timings depend on your kitchen temperature and starter strength. Judge readiness by look, smell and doubling, and discard any starter with mould or pink/orange streaks. Last updated 2 January 2027.</p>
+</div></footer>
+<script src="/assets/shared.js" defer></script>
+<script src="/assets/pan.js" defer></script>
+<script src="/assets/i18n.js?v=20270102pan" defer></script>
+</body>
+</html>

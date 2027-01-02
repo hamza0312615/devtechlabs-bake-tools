@@ -15,3 +15,4 @@
 - https://bake.devtechlabs.xyz/dough-temperature-calculator/
 - https://bake.devtechlabs.xyz/bread-recipe-scaler/
 - https://bake.devtechlabs.xyz/yeast-converter/
+- https://bake.devtechlabs.xyz/cake-pan-size-converter/
